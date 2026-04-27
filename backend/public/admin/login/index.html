@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="es"> <head><meta charset="UTF-8"><!-- Viewport mobile-first (WCAG 2.4.2) --><meta name="viewport" content="width=device-width, initial-scale=1.0"><!-- Fuentes tipográficas (18px base para tercera edad) --><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><!-- SEO y Meta tags (WCAG 2.4.2) --><title>Panel de Admin - Iniciar Sesión | Agenda Cultural AlmaNatura</title><meta name="description" content="Panel de administración de eventos culturales. Acceso restringido."><meta name="robots" content="index, follow"><meta property="og:title" content="Panel de Admin - Iniciar Sesión"><meta property="og:description" content="Panel de administración de eventos culturales. Acceso restringido."><meta property="og:type" content="website"><meta property="og:locale" content="es_ES"><!-- Seguridad: X-UA-Compatible --><meta http-equiv="X-UA-Compatible" content="ie=edge"><!-- Theme color para navegadores móviles --><meta name="theme-color" content="#1e40af"><!-- Favicon --><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="preload" as="image" href="/favicon.svg"><!-- Estilos Tailwind CSS (inyectado por Astro) --><link rel="stylesheet" href="/_astro/login.CxM0l3Ai.css">
+<style>@keyframes slideUp{0%{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}main{animation:slideUp .6s ease-out}
+</style></head> <body> <!-- Skip link para navegación por teclado (WCAG 2.4.1) --> <a href="#main" class="skip-link">Ir al contenido principal</a> <!-- Header principal --> <header role="banner" class="bg-gradient-to-r from-primary-700 to-primary-600 shadow-lg sticky top-0 z-50"> <nav role="navigation" aria-label="Navegación principal" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4"> <!-- Logo y navegación --> <div class="flex items-center justify-between gap-6"> <!-- Logo --> <a href="/" class="flex items-center gap-2"> <span class="text-white font-black text-2xl leading-tight">
+AlmaNatura
+</span> <span class="text-accent-400 font-bold text-sm hidden sm:inline">Agenda Cultural</span> </a> <!-- Menú principal (WCAG 2.1.1: Navegación por teclado) --> <ul role="menubar" class="flex gap-2 sm:gap-4 items-center"> <li> <a href="/" role="menuitem" class="px-4 py-3 rounded-lg font-semibold transition-all duration-200 min-h-touch flex items-center text-white hover:bg-primary-500 hover:shadow-md">
+Inicio
+</a> </li> <li> <a href="/historial" role="menuitem" class="px-4 py-3 rounded-lg font-semibold transition-all duration-200 min-h-touch flex items-center text-white hover:bg-primary-500 hover:shadow-md">
+Historial
+</a> </li> <li> <a href="/admin/login" role="menuitem" class="px-4 py-3 rounded-lg font-semibold bg-accent-500 text-white hover:bg-accent-600 transition-all duration-200 shadow-md hover:shadow-lg min-h-touch flex items-center">
+Admin
+</a> </li> </ul> </div> </nav> </header> <!-- Contenido principal --> <main id="main" role="main" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 flex-1">  <main class="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary-50 to-primary-100 py-12 px-4 sm:px-6 lg:px-8"> <div class="w-full max-w-md"> <!-- Logo y encabezado --> <div class="text-center mb-8"> <h1 class="text-4xl font-black text-primary-700 mb-2">AlmaNatura</h1> <p class="text-lg text-primary-600 font-semibold">Panel de Administración</p> <p class="text-sm text-primary-500 mt-1">Gestión de eventos culturales</p> </div> <!-- Tarjeta de login --> <div class="bg-white rounded-2xl shadow-xl p-8"> <h2 class="text-2xl font-black text-earth-900 mb-6 text-center">Iniciar Sesión</h2> <form method="POST" action="/api/admin/login" class="space-y-6"> <!-- Email --> <div> <label for="email" class="block text-sm font-bold text-earth-900 mb-2">
+📧 Correo electrónico
+</label> <input type="email" id="email" name="email" required disabled placeholder="admin@almadura.es" class="w-full px-4 py-3 rounded-lg border-2 border-neutral-200 focus:border-primary-600 focus:outline-none font-medium text-earth-900 bg-neutral-50 cursor-not-allowed" aria-label="Correo electrónico de administrador"> <p class="text-xs text-primary-600 mt-2">⚠️ Sistema en desarrollo - Acceso temporalmente deshabilitado</p> </div> <!-- Contraseña --> <div> <label for="password" class="block text-sm font-bold text-earth-900 mb-2">
+🔐 Contraseña
+</label> <input type="password" id="password" name="password" required disabled placeholder="••••••••" class="w-full px-4 py-3 rounded-lg border-2 border-neutral-200 focus:border-primary-600 focus:outline-none font-medium text-earth-900 bg-neutral-50 cursor-not-allowed" aria-label="Contraseña de administrador"> </div> <!-- Checkbox Recuerda --> <div class="flex items-center gap-2"> <input type="checkbox" id="remember" name="remember" disabled class="w-5 h-5 rounded border-2 border-neutral-300 text-primary-600 cursor-not-allowed"> <label for="remember" class="text-sm text-earth-700">
+Recuérdame en este dispositivo
+</label> </div> <!-- Botón de envío --> <button type="submit" disabled class="w-full py-3 px-4 bg-gradient-to-r from-neutral-400 to-neutral-500 text-white font-black rounded-lg cursor-not-allowed opacity-60 flex items-center justify-center gap-2 min-h-touch">
+🔓 Iniciar Sesión
+</button> </form> <!-- Divider --> <div class="relative my-8"> <div class="absolute inset-0 flex items-center"> <div class="w-full border-t-2 border-neutral-200"></div> </div> <div class="relative flex justify-center text-sm"> <span class="px-2 bg-white text-neutral-500">Estado del Sistema</span> </div> </div> <!-- Sistema en Desarrollo --> <div class="bg-accent-50 border-2 border-accent-300 rounded-lg p-4 text-center"> <p class="text-sm text-accent-900 font-semibold">
+🔧 Panel en Desarrollo
+</p> <p class="text-xs text-accent-700 mt-1">
+Las funcionalidades de admin estarán disponibles en breve.
+</p> <p class="text-xs text-accent-600 mt-2">
+Última actualización: Abril 2026
+</p> </div> <!-- Enlaces útiles --> <div class="mt-6 space-y-2 text-center"> <p class="text-sm text-neutral-600">
+Contacta al administrador del sistema:
+<a href="mailto:admin@almadura.es" class="text-primary-600 font-bold hover:text-primary-700">
+admin@almadura.es
+</a> </p> <p class="text-xs text-neutral-500"> <a href="/" class="text-primary-600 hover:text-primary-700 font-semibold">
+← Volver a Inicio
+</a> </p> </div> </div> <!-- Footer bajo el formulario --> <div class="mt-8 text-center text-xs text-neutral-500"> <p>
+AlmaNatura © 2024-2026 |
+<a href="/politica-privacidad" class="text-primary-600 hover:text-primary-700">
+Privacidad
+</a> |
+<a href="/aviso-legal" class="text-primary-600 hover:text-primary-700">
+Legal
+</a> </p> </div> </div> </main>  </main> <!-- Footer --> <footer role="contentinfo" class="bg-gradient-to-b from-earth-800 to-earth-900 text-neutral-100 mt-16 py-12 border-t-4 border-primary-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 mb-8"> <!-- Información --> <div> <h2 class="font-black text-xl mb-2 text-white">AlmaNatura</h2> <p class="text-accent-200 font-semibold text-sm mb-4">Agenda Cultural en Línea</p> <p class="text-sm text-neutral-400 leading-relaxed">
+Plataforma accesible para inscribirse a eventos culturales comunitarios. Con enfoque en inclusión digital y accesibilidad WCAG 2.1 AA.
+</p> </div> <!-- Enlaces legales --> <nav aria-label="Enlaces legales"> <h3 class="font-bold text-lg mb-4 text-white">Información Legal</h3> <ul class="space-y-2"> <li> <a href="/aviso-legal" class="text-neutral-300 hover:text-accent-300 transition-colors text-sm">
+Aviso Legal
+</a> </li> <li> <a href="/politica-privacidad" class="text-neutral-300 hover:text-accent-300 transition-colors text-sm">
+Política de Privacidad
+</a> </li> <li> <a href="/cookies" class="text-neutral-300 hover:text-accent-300 transition-colors text-sm">
+Política de Cookies
+</a> </li> <li> <a href="/contacto" class="text-neutral-300 hover:text-accent-300 transition-colors text-sm">
+Solicitudes ARCO/RGPD
+</a> </li> </ul> </nav> <!-- Contacto --> <div> <h3 class="font-bold text-lg mb-4 text-white">Contacto</h3> <p class="text-sm text-neutral-400 mb-3"> <a href="tel:+34XXXXXXXXX" class="text-neutral-300 hover:text-accent-300 transition-colors font-semibold">
+📞 +34 XXX XXX XXX
+</a> </p> <p class="text-sm text-neutral-400"> <a href="mailto:info@almadura.es" class="text-neutral-300 hover:text-accent-300 transition-colors font-semibold">
+✉️ info@almadura.es
+</a> </p> </div> </div> <!-- Copyright y acreditaciones --> <div class="border-t border-earth-700 pt-8 text-center space-y-2 text-sm text-neutral-400"> <p class="font-semibold text-neutral-300">&copy; 2024 AlmaNatura. Todos los derechos reservados.</p> <p class="text-xs">
+♿ Accesibilidad WCAG 2.1 AA | 🔐 Cumplimiento RGPD | 📱 Responsive Mobile-First
+</p> </div> </div> </footer> </body></html> 

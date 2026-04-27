@@ -1,0 +1,95 @@
+---
+// Página: Historial de eventos
+// Muestra todos los eventos pasados que han sucedido
+// Accesibilidad: WCAG 2.1 AA
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EventCard from '../components/EventCard.astro';
+
+// Aquí irá la llamada a la API para obtener eventos históricos
+// Por ahora, datos de ejemplo
+const eventosHistoricos = [
+  {
+    id: 10,
+    titulo: 'Festival de Teatro de Otoño',
+    descripcion: 'Presentaciones de grupos de teatro local',
+    fecha: '2024-04-10',
+    lugar: 'Teatro Principal',
+    capacidad: 150,
+    inscritos: 142,
+  },
+  {
+    id: 11,
+    titulo: 'Concierto Benéfico de Primavera',
+    descripcion: 'Recaudación de fondos para la comunidad',
+    fecha: '2024-03-25',
+    lugar: 'Parque Central',
+    capacidad: 300,
+    inscritos: 287,
+  },
+  {
+    id: 12,
+    titulo: 'Taller de Cerámica Artesanal',
+    descripcion: 'Aprendizaje de técnicas tradicionales',
+    fecha: '2024-03-15',
+    lugar: 'Centro de Artes',
+    capacidad: 30,
+    inscritos: 28,
+  },
+];
+---
+
+<BaseLayout title="Historial de Eventos" currentPage="historial">
+  <!-- Encabezado -->
+  <div class="mb-12">
+    <h1 class="text-4xl font-bold text-neutral-900 mb-4">
+      Historial de Eventos
+    </h1>
+    <p class="text-lg text-neutral-600">
+      Revisa todos los eventos culturales que han pasado. 
+      ¡Informáte sobre los próximos!
+    </p>
+  </div>
+  
+  <!-- Listado de eventos históricos -->
+  <section aria-label="Eventos pasados" class="mb-12">
+    {eventosHistoricos.length > 0 ? (
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {eventosHistoricos.map(evento => (
+          <EventCard
+            id={evento.id}
+            titulo={evento.titulo}
+            descripcion={evento.descripcion}
+            fecha={evento.fecha}
+            lugar={evento.lugar}
+            capacidad={evento.capacidad}
+            inscritos={evento.inscritos}
+          />
+        ))}
+      </div>
+    ) : (
+      <div class="bg-neutral-100 rounded-lg p-8 text-center">
+        <p class="text-lg text-neutral-600">
+          No hay eventos históricos disponibles.
+        </p>
+      </div>
+    )}
+  </section>
+  
+  <!-- Sección informativa -->
+  <section class="bg-neutral-50 rounded-lg p-8 mt-12">
+    <h2 class="text-2xl font-bold text-neutral-900 mb-4">
+      ¿Quieres ser notificado de próximos eventos?
+    </h2>
+    <p class="text-base text-neutral-600 mb-6">
+      Regresa al inicio y revisa la lista de próximos eventos. 
+      Puedes inscribirte para recibir notificaciones sobre nuestras actividades culturales.
+    </p>
+    <a 
+      href="/"
+      class="inline-block px-6 py-3 bg-primary-600 text-white font-semibold rounded-lg hover:bg-primary-700 transition-colors min-h-touch"
+    >
+      Ver próximos eventos
+    </a>
+  </section>
+</BaseLayout>

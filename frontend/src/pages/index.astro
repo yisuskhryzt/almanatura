@@ -1,0 +1,205 @@
+---
+// Página de inicio (Home)
+// Muestra eventos activos en orden cronológico
+// Accesibilidad: WCAG 2.1 AA para tercera edad (18px font, 48px buttons)
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EventCard from '../components/EventCard.astro';
+
+// Aquí irá la llamada a la API para obtener eventos activos
+// Por ahora, datos de ejemplo
+const eventos = [
+  {
+    id: 1,
+    titulo: 'Concierto de Música Clásica',
+    descripcion: 'Orquesta Sinfónica AlmaNatura presenta una velada musical',
+    fecha: '2024-05-15',
+    lugar: 'Teatro Principal',
+    capacidad: 200,
+    inscritos: 85,
+    imagenUrl: null
+  },
+  {
+    id: 2,
+    titulo: 'Exposición de Arte Contemporáneo',
+    descripcion: 'Artistas locales de la comunidad rural',
+    fecha: '2024-05-20',
+    lugar: 'Galería de Arte AlmaNatura',
+    capacidad: 100,
+    inscritos: 42,
+    imagenUrl: null
+  },
+  {
+    id: 3,
+    titulo: 'Taller de Danza Tradicional',
+    descripcion: 'Aprende danzas del Mediterráneo',
+    fecha: '2024-05-25',
+    lugar: 'Centro Cultural',
+    capacidad: 50,
+    inscritos: 48,
+    imagenUrl: null
+  },
+];
+---
+
+<BaseLayout title="Inicio" currentPage="home">
+  <!-- Hero section con gradiente -->
+  <section class="mb-16 bg-gradient-to-br from-primary-700 via-primary-600 to-earth-700 rounded-2xl p-8 sm:p-12 text-white shadow-lg overflow-hidden relative" aria-label="Presentación de bienvenida">
+    <!-- Patrón decorativo de fondo -->
+    <div class="absolute inset-0 opacity-10">
+      <div class="absolute top-0 right-0 w-96 h-96 bg-white rounded-full blur-3xl"></div>
+      <div class="absolute bottom-0 left-0 w-64 h-64 bg-accent-400 rounded-full blur-3xl"></div>
+    </div>
+    
+    <!-- Contenido -->
+    <div class="relative z-10">
+      <div class="flex items-start gap-4 mb-6">
+        <span class="text-5xl">🎭</span>
+        <span class="text-5xl">🎵</span>
+        <span class="text-5xl">🎨</span>
+      </div>
+      
+      <h1 class="text-4xl sm:text-5xl font-black mb-4 leading-tight">
+        Descubre eventos culturales en tu comunidad
+      </h1>
+      
+      <p class="text-lg sm:text-xl mb-8 text-neutral-100 leading-relaxed max-w-2xl">
+        Plataforma accesible para inscribirse a eventos culturales de la comunidad rural. Diseñado para todos con accesibilidad WCAG 2.1 AA.
+      </p>
+      
+      <div class="flex flex-col sm:flex-row gap-4">
+        <a 
+          href="#eventos"
+          class="inline-flex items-center justify-center px-8 py-4 bg-white text-primary-700 font-black rounded-lg hover:bg-neutral-50 shadow-lg transform hover:scale-105 transition-all duration-200 min-h-touch text-lg"
+        >
+          📍 Ver eventos →
+        </a>
+        
+        <a 
+          href="/historial"
+          class="inline-flex items-center justify-center px-8 py-4 bg-accent-500 text-white font-black rounded-lg hover:bg-accent-600 shadow-lg transform hover:scale-105 transition-all duration-200 min-h-touch text-lg"
+        >
+          📜 Ver historial →
+        </a>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Sección de información -->
+  <section class="mb-16 grid grid-cols-1 md:grid-cols-3 gap-6">
+    <!-- Tarjeta 1 -->
+    <div class="bg-gradient-to-br from-primary-50 to-primary-100 border-l-4 border-primary-600 rounded-lg p-6 hover:shadow-lg transition-shadow">
+      <div class="text-4xl mb-3">♿</div>
+      <h3 class="text-xl font-bold text-primary-900 mb-2">100% Accesible</h3>
+      <p class="text-primary-700 text-sm leading-relaxed">
+        Diseñado conforme a estándares WCAG 2.1 AA. Fuentes grandes (18px), botones amplios y navegación por teclado.
+      </p>
+    </div>
+    
+    <!-- Tarjeta 2 -->
+    <div class="bg-gradient-to-br from-accent-50 to-accent-100 border-l-4 border-accent-600 rounded-lg p-6 hover:shadow-lg transition-shadow">
+      <div class="text-4xl mb-3">🔐</div>
+      <h3 class="text-xl font-bold text-accent-900 mb-2">Datos Protegidos</h3>
+      <p class="text-accent-700 text-sm leading-relaxed">
+        Cumplimiento total RGPD. Tus datos están seguros con cifrado de extremo a extremo y sin compartirlos.
+      </p>
+    </div>
+    
+    <!-- Tarjeta 3 -->
+    <div class="bg-gradient-to-br from-earth-50 to-earth-100 border-l-4 border-earth-600 rounded-lg p-6 hover:shadow-lg transition-shadow">
+      <div class="text-4xl mb-3">🌍</div>
+      <h3 class="text-xl font-bold text-earth-900 mb-2">Comunitario</h3>
+      <p class="text-earth-700 text-sm leading-relaxed">
+        Eventos culturales de tu comunidad. Conecta con tus vecinos y participa en actividades enriquecedoras.
+      </p>
+    </div>
+  </section>
+  
+  <!-- Sección de eventos próximos -->
+  <section id="eventos" class="mb-16" aria-label="Eventos próximos">
+    <div class="mb-10">
+      <h2 class="text-3xl sm:text-4xl font-black text-earth-900 mb-2">
+        Próximos Eventos
+      </h2>
+      <p class="text-lg text-neutral-600">
+        Descubre qué actividades culturales se realizarán pronto en tu zona
+      </p>
+      <div class="w-16 h-1 bg-gradient-to-r from-primary-600 to-accent-500 rounded-full mt-4"></div>
+    </div>
+    
+    {eventos.length > 0 ? (
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        {eventos.map(evento => (
+          <EventCard
+            id={evento.id}
+            titulo={evento.titulo}
+            descripcion={evento.descripcion}
+            fecha={evento.fecha}
+            lugar={evento.lugar}
+            capacidad={evento.capacidad}
+            inscritos={evento.inscritos}
+          />
+        ))}
+      </div>
+    ) : (
+      <div class="bg-neutral-50 border-2 border-dashed border-neutral-300 rounded-lg p-12 text-center">
+        <p class="text-xl text-neutral-500 font-semibold">
+          📭 No hay eventos disponibles en este momento
+        </p>
+        <p class="text-neutral-600 mt-2">
+          Vuelve pronto para descubrir nuevas actividades culturales
+        </p>
+      </div>
+    )}
+  </section>
+  
+  <!-- Sección: Cómo inscribirse -->
+  <section aria-label="Instrucciones de inscripción" class="mb-16">
+    <div class="mb-10">
+      <h2 class="text-3xl sm:text-4xl font-black text-earth-900 mb-2">
+        ¿Cómo inscribirse?
+      </h2>
+      <p class="text-lg text-neutral-600">
+        Es sencillo. Solo tienes que seguir estos pasos
+      </p>
+      <div class="w-16 h-1 bg-gradient-to-r from-primary-600 to-accent-500 rounded-full mt-4"></div>
+    </div>
+    
+    <div class="grid grid-cols-1 md:grid-cols-5 gap-4 sm:gap-6">
+      {[
+        { num: '1', titulo: 'Selecciona', desc: 'Elige un evento que te interese' },
+        { num: '2', titulo: 'Detalla', desc: 'Lee toda la información' },
+        { num: '3', titulo: 'Completa', desc: 'Rellena tus datos personales' },
+        { num: '4', titulo: 'Autoriza', desc: 'Acepta términos y RGPD' },
+        { num: '5', titulo: 'ConfIrma', desc: 'Haz clic en inscribirse' },
+      ].map((step) => (
+        <div class="relative">
+          <div class="bg-gradient-to-br from-primary-500 to-primary-600 rounded-full w-14 h-14 flex items-center justify-center text-white font-black text-xl mb-4 shadow-lg mx-auto">
+            {step.num}
+          </div>
+          <h3 class="font-bold text-center text-earth-900 mb-2">{step.titulo}</h3>
+          <p class="text-center text-sm text-neutral-600">{step.desc}</p>
+          {parseInt(step.num) < 5 && (
+            <div class="hidden md:block absolute top-7 -right-3 text-primary-400 text-2xl">→</div>
+          )}
+        </div>
+      ))}
+    </div>
+  </section>
+  
+  <!-- CTA Final -->
+  <section class="bg-gradient-to-r from-primary-600 to-primary-700 rounded-2xl p-8 sm:p-12 text-white text-center shadow-lg">
+    <h2 class="text-3xl sm:text-4xl font-black mb-4">
+      ¡Empieza ahora! 🎉
+    </h2>
+    <p class="text-lg sm:text-xl mb-8 text-neutral-100 max-w-2xl mx-auto">
+      Inscríbete en tus eventos culturales favoritos y sé parte de nuestra comunidad
+    </p>
+    <a 
+      href="#eventos"
+      class="inline-flex items-center justify-center px-10 py-4 bg-white text-primary-700 font-black rounded-lg hover:bg-neutral-50 shadow-lg transform hover:scale-105 transition-all duration-200 min-h-touch text-lg"
+    >
+      Explorar eventos →
+    </a>
+  </section>
+</BaseLayout>

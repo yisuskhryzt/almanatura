@@ -1,0 +1,28 @@
+{
+  "name": "alma-natura/agenda-cultural-backend",
+  "description": "Backend PHP API para Agenda Cultural en Línea",
+  "type": "project",
+  "require": {
+    "php": ">=8.0",
+    "google/apiclient": "^2.15.0"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^10.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "AlmaNatura\\AgendaCultural\\": "private/"
+    }
+  },
+  "scripts": {
+    "test": "phpunit",
+    "serve": "php -S localhost:8000 public/"
+  },
+  "minimum-stability": "stable",
+  "prefer-stable": true,
+  "config": {
+    "allow-plugins": {
+      "composer/installers": true
+    }
+  }
+}

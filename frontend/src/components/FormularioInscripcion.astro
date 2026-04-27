@@ -1,0 +1,227 @@
+---
+/**
+ * Componente: FormularioInscripcion.astro
+ * 
+ * Formulario de inscripción a eventos (pública)
+ * Accesibilidad WCAG 2.1 AA:
+ * - Labels explícitos para todos los campos
+ * - Validación en cliente + servidor
+ * - Consentimiento RGPD obligatorio
+ * - Mensajes de error descriptivos
+ * - Contraste de color ≥4.5:1
+ * 
+ * Props:
+ * - eventoId: ID del evento a inscribirse
+ * - eventoTitulo: Título del evento
+ */
+
+interface Props {
+  eventoId: number;
+  eventoTitulo: string;
+}
+
+const { eventoId, eventoTitulo } = Astro.props;
+---
+
+<form 
+  method="POST" 
+  action="/api/inscripcion.php"
+  class="bg-white border border-neutral-200 rounded-lg p-8 max-w-md mx-auto space-y-6"
+  role="form"
+  aria-label={`Formulario de inscripción para ${eventoTitulo}`}
+  novalidate
+>
+  <!-- Campo oculto: ID del evento -->
+  <input type="hidden" name="evento_id" value={eventoId}>
+  
+  <!-- Token CSRF (Seguridad) -->
+  <input type="hidden" name="csrf_token" value="">
+  
+  <!-- Título del formulario -->
+  <h2 class="text-2xl font-bold text-neutral-900">
+    Inscribirse al evento
+  </h2>
+  <p class="text-neutral-600">
+    Completa el formulario para inscribirte a <strong>{eventoTitulo}</strong>
+  </p>
+  
+  <!-- Campo: Nombre -->
+  <div class="space-y-2">
+    <label for="nombre" class="block font-semibold text-neutral-900">
+      Nombre <span aria-label="requerido" class="text-error">*</span>
+    </label>
+    <input
+      id="nombre"
+      type="text"
+      name="nombre"
+      required
+      aria-required="true"
+      aria-describedby="nombre-error"
+      class="w-full px-4 py-3 border border-neutral-300 rounded-lg text-base focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-ring"
+      placeholder="Tu nombre"
+      minlength="2"
+      maxlength="100"
+      autocomplete="given-name"
+    />
+    <div id="nombre-error" class="text-error text-sm font-medium hidden" role="alert">
+      Por favor, ingresa un nombre válido
+    </div>
+  </div>
+  
+  <!-- Campo: Apellido -->
+  <div class="space-y-2">
+    <label for="apellido" class="block font-semibold text-neutral-900">
+      Apellido <span aria-label="requerido" class="text-error">*</span>
+    </label>
+    <input
+      id="apellido"
+      type="text"
+      name="apellido"
+      required
+      aria-required="true"
+      aria-describedby="apellido-error"
+      class="w-full px-4 py-3 border border-neutral-300 rounded-lg text-base focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-ring"
+      placeholder="Tu apellido"
+      minlength="2"
+      maxlength="100"
+      autocomplete="family-name"
+    />
+    <div id="apellido-error" class="text-error text-sm font-medium hidden" role="alert">
+      Por favor, ingresa un apellido válido
+    </div>
+  </div>
+  
+  <!-- Campo: Teléfono -->
+  <div class="space-y-2">
+    <label for="telefono" class="block font-semibold text-neutral-900">
+      Teléfono Móvil <span aria-label="requerido" class="text-error">*</span>
+    </label>
+    <input
+      id="telefono"
+      type="tel"
+      name="telefono"
+      required
+      aria-required="true"
+      aria-describedby="telefono-help telefono-error"
+      class="w-full px-4 py-3 border border-neutral-300 rounded-lg text-base focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-ring"
+      placeholder="+34 XXX XXX XXX"
+      pattern="^\+?[0-9\s]{9,15}$"
+      autocomplete="tel"
+    />
+    <p id="telefono-help" class="text-sm text-neutral-600">
+      Formato: +34 XXX XXX XXX o 9 dígitos
+    </p>
+    <div id="telefono-error" class="text-error text-sm font-medium hidden" role="alert">
+      Por favor, ingresa un teléfono válido
+    </div>
+  </div>
+  
+  <!-- Consentimiento RGPD (OBLIGATORIO) -->
+  <fieldset class="space-y-4 border border-neutral-200 p-4 rounded-lg bg-neutral-50">
+    <legend class="font-bold text-neutral-900">Consentimiento de Protección de Datos</legend>
+    
+    <div class="flex gap-3 items-start">
+      <input
+        id="consentimiento"
+        type="checkbox"
+        name="consentimiento_rgpd"
+        required
+        aria-required="true"
+        aria-describedby="consentimiento-text consentimiento-error"
+        class="mt-1 w-6 h-6 text-primary-600 border border-neutral-300 rounded focus:ring-2 focus:ring-primary-500 transition-ring"
+      />
+      <div class="flex-1">
+        <label for="consentimiento" id="consentimiento-text" class="text-sm text-neutral-700">
+          He leído y acepto la <a href="/politica-privacidad" class="text-primary-600 hover:text-primary-700 font-semibold underline">Política de Privacidad</a> y autorizo el tratamiento de mis datos personales conforme al <a href="/aviso-legal" class="text-primary-600 hover:text-primary-700 font-semibold underline">RGPD</a>.
+        </label>
+        <div id="consentimiento-error" class="text-error text-sm font-medium hidden mt-2" role="alert">
+          Debes aceptar la política de privacidad para continuar
+        </div>
+      </div>
+    </div>
+  </fieldset>
+  
+  <!-- Botón de envío -->
+  <button
+    type="submit"
+    class="w-full px-6 py-4 bg-primary-600 text-white font-bold rounded-lg hover:bg-primary-700 transition-colors min-h-touch text-base"
+    aria-label="Enviar formulario de inscripción"
+  >
+    Inscribirse al evento
+  </button>
+  
+  <!-- Información de seguridad -->
+  <p class="text-xs text-neutral-500 text-center">
+    Tus datos están protegidos bajo el RGPD. No compartiremos tu información con terceros.
+  </p>
+</form>
+
+<!-- Script para validación en cliente (sin JS pesado) -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const form = document.querySelector('form');
+  
+  if (!form) return;
+  
+  form.addEventListener('submit', function(e) {
+    let isValid = true;
+    
+    // Validar nombre
+    const nombre = form.querySelector('[name="nombre"]');
+    const nombreError = document.getElementById('nombre-error');
+    
+    if (!nombre.value.trim() || nombre.value.length < 2) {
+      nombreError.classList.remove('hidden');
+      nombre.setAttribute('aria-invalid', 'true');
+      isValid = false;
+    } else {
+      nombreError.classList.add('hidden');
+      nombre.setAttribute('aria-invalid', 'false');
+    }
+    
+    // Validar apellido
+    const apellido = form.querySelector('[name="apellido"]');
+    const apellidoError = document.getElementById('apellido-error');
+    
+    if (!apellido.value.trim() || apellido.value.length < 2) {
+      apellidoError.classList.remove('hidden');
+      apellido.setAttribute('aria-invalid', 'true');
+      isValid = false;
+    } else {
+      apellidoError.classList.add('hidden');
+      apellido.setAttribute('aria-invalid', 'false');
+    }
+    
+    // Validar teléfono
+    const telefono = form.querySelector('[name="telefono"]');
+    const telefonoError = document.getElementById('telefono-error');
+    const telefonoPattern = /^\+?[0-9\s]{9,15}$/;
+    
+    if (!telefono.value.trim() || !telefonoPattern.test(telefono.value)) {
+      telefonoError.classList.remove('hidden');
+      telefono.setAttribute('aria-invalid', 'true');
+      isValid = false;
+    } else {
+      telefonoError.classList.add('hidden');
+      telefono.setAttribute('aria-invalid', 'false');
+    }
+    
+    // Validar consentimiento
+    const consentimiento = form.querySelector('[name="consentimiento_rgpd"]');
+    const consentimientoError = document.getElementById('consentimiento-error');
+    
+    if (!consentimiento.checked) {
+      consentimientoError.classList.remove('hidden');
+      consentimiento.setAttribute('aria-invalid', 'true');
+      isValid = false;
+    } else {
+      consentimientoError.classList.add('hidden');
+      consentimiento.setAttribute('aria-invalid', 'false');
+    }
+    
+    if (!isValid) {
+      e.preventDefault();
+    }
+  });
+});
+</script>

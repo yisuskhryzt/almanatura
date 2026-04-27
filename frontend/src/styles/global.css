@@ -1,0 +1,25 @@
+/* Tailwind CSS v3 - Estilos Globales */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-size: 18px;
+  }
+
+  body {
+    @apply bg-neutral-50 text-neutral-900;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-6 py-3 bg-gradient-to-r from-primary-600 to-primary-700 text-white font-bold rounded-lg hover:shadow-lg transition-all duration-200;
+  }
+
+  .btn-accent {
+    @apply px-6 py-3 bg-accent-500 text-white font-bold rounded-lg hover:bg-accent-600 transition-all duration-200;
+  }
+}

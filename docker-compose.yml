@@ -1,0 +1,52 @@
+version: '3.8'
+
+services:
+  # Servicio MySQL
+  mysql:
+    image: mysql:8.0
+    container_name: almatura-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: agenda_cultural
+      MYSQL_USER: almadura
+      MYSQL_PASSWORD: almadura123
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./backend/private/Database/schema.sql:/docker-entrypoint-initdb.d/schema.sql
+    networks:
+      - almadura-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 20s
+      retries: 10
+
+  # Servicio PHP Apache
+  php:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: almadura-php
+    ports:
+      - "8080:80"
+    volumes:
+      - ./backend/public:/var/www/html
+      - ./backend/private:/var/www/private
+    environment:
+      MYSQL_HOST: mysql
+      MYSQL_USER: almadura
+      MYSQL_PASSWORD: almadura123
+      MYSQL_DATABASE: agenda_cultural
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - almadura-network
+
+networks:
+  almadura-network:
+    driver: bridge
+
+volumes:
+  mysql_data:

@@ -1,0 +1,46 @@
+---
+/**
+ * Componente: MensajeError.astro
+ * 
+ * Componente de error genérico
+ * Accesibilidad WCAG 2.1 AA:
+ * - Rol "alert" para anunciamiento de pantalla
+ * - Color rojo + icono + texto (sin relación en color)
+ * 
+ * Props:
+ * - mensaje: Texto del error
+ * - detalles: Detalles del error (opcional)
+ */
+
+interface Props {
+  mensaje: string;
+  detalles?: string;
+}
+
+const { mensaje, detalles } = Astro.props;
+---
+
+<div 
+  class="bg-error/10 border border-error rounded-lg p-6 space-y-3"
+  role="alert"
+  aria-label="Error"
+>
+  <div class="flex items-start gap-3">
+    <!-- Icono de error -->
+    <span class="text-2xl text-error font-bold mt-0.5">✕</span>
+    
+    <div class="flex-1">
+      <!-- Mensaje de error -->
+      <h3 class="font-bold text-error text-lg">
+        {mensaje}
+      </h3>
+      
+      <!-- Detalles (si existen) -->
+      {detalles && (
+        <p class="text-neutral-700 text-base mt-2">
+          {detalles}
+        </p>
+      )}
+    </div>
+  </div>
+</div>

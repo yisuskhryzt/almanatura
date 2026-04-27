@@ -1,0 +1,70 @@
+---
+/**
+ * Componente: MensajeConfirmacion.astro
+ * 
+ * Página de confirmación post-inscripción
+ * Accesibilidad: WCAG 2.1 AA
+ * - Color verde + icono + texto
+ * - Sin dependencia de color únicamente
+ * - Tipografía 18px para tercera edad
+ * 
+ * Props:
+ * - eventoTitulo: Título del evento
+ * - nombre: Nombre del inscrito
+ * - apellido: Apellido del inscrito
+ */
+
+interface Props {
+  eventoTitulo: string;
+  nombre: string;
+  apellido: string;
+}
+
+const { eventoTitulo, nombre, apellido } = Astro.props;
+---
+
+<div class="bg-white border border-success rounded-lg p-8 max-w-md mx-auto text-center space-y-6">
+  <!-- Icono de éxito (sin relación en color) -->
+  <div class="text-6xl text-success" aria-hidden="true">
+    ✓
+  </div>
+  
+  <!-- Título -->
+  <h2 class="text-2xl font-bold text-neutral-900">
+    ¡Inscripción confirmada!
+  </h2>
+  
+  <!-- Resumen de datos -->
+  <div class="bg-neutral-50 rounded-lg p-4 space-y-3 text-left">
+    <p class="text-base text-neutral-700">
+      <strong>Evento:</strong> {eventoTitulo}
+    </p>
+    <p class="text-base text-neutral-700">
+      <strong>Nombre:</strong> {nombre} {apellido}
+    </p>
+    <p class="text-base text-neutral-700">
+      <strong>Estado:</strong> <span class="text-success font-semibold">Confirmada</span>
+    </p>
+  </div>
+  
+  <!-- Mensaje informativo -->
+  <p class="text-base text-neutral-600">
+    Te hemos enviado un correo de confirmación con los detalles del evento.
+  </p>
+  
+  <!-- Botones de acción -->
+  <div class="flex flex-col gap-3 mt-6">
+    <a 
+      href="/"
+      class="px-6 py-3 bg-primary-600 text-white font-semibold rounded-lg hover:bg-primary-700 transition-colors min-h-touch text-base inline-block"
+    >
+      Volver al inicio
+    </a>
+    <a 
+      href="/historial"
+      class="px-6 py-3 border border-primary-600 text-primary-600 font-semibold rounded-lg hover:bg-primary-50 transition-colors min-h-touch text-base inline-block"
+    >
+      Ver mis inscripciones
+    </a>
+  </div>
+</div>
