@@ -1,0 +1,11 @@
+# Proteger carpeta private del acceso público
+<FilesMatch ".*">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Permitir solo archivos específicos si es necesario
+<Files "*.php">
+    Order allow,deny
+    Deny from all
+</Files>

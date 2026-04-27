@@ -1,0 +1,14 @@
+{
+  "name": "almanatura/cPanel",
+  "description": "AlmaNatura - Plataforma de Eventos Culturales para cPanel",
+  "version": "1.0.0",
+  "type": "project",
+  "autoload": {
+    "psr-4": {
+      "AlmaNatura\\": "private/"
+    }
+  },
+  "require": {
+    "php": ">=7.4"
+  }
+}
